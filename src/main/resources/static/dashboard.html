@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EHR Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h3>EHR System</h3>
+    <button onclick="showSection('addPatient')">Add Patient</button>
+    <button onclick="showSection('addRecord')">Add Record</button>
+    <button onclick="showSection('viewRecord')">View Records</button>
+</div>
+
+<div class="main">
+
+    <!-- Add Patient -->
+    <div id="addPatient" class="section">
+        <h2>Add Patient</h2>
+        <input type="text" id="patientName" placeholder="Patient Name">
+        <button onclick="addPatient()">Save Patient</button>
+        <p id="patientMsg"></p>
+    </div>
+
+    <!-- Add Record -->
+    <div id="addRecord" class="section hidden">
+        <h2>Add Record</h2>
+
+        <select id="patientSelect"></select>
+        <textarea id="recordData" placeholder="Medical Data"></textarea>
+
+        <button onclick="addRecord()">Save Record</button>
+        <p id="recordMsg"></p>
+    </div>
+
+    <!-- View Records -->
+    <div id="viewRecord" class="section hidden">
+        <h2>View Record</h2>
+
+        <input type="number" id="recordId" placeholder="Record ID">
+        <button onclick="viewRecord()">View</button>
+
+        <pre id="viewResult"></pre>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+    window.onload = function () {
+        loadPatients();
+    }
+</script>
+</body>
+</html>
